@@ -1,0 +1,43 @@
+<h1 class="mb-3"><%= @restaurant.name %></h1>
+
+<p>
+  <strong>Address:</strong> <%= @restaurant.address %><br>
+  <strong>Phone:</strong> <%= @restaurant.phone_number %><br>
+  <strong>Category:</strong> <%= @restaurant.category %>
+</p>
+
+<hr>
+
+<h2 class="mt-4 mb-3">Reviews</h2>
+
+<% if @restaurant.reviews.any? %>
+  <ul class="list-group mb-3">
+    <% @restaurant.reviews.each do |review| %>
+      <li class="list-group-item">
+        <strong>Rating:</strong> <%= review.rating %> / 5<br>
+        <%= review.content %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No reviews yet for this restaurant.</p>
+<% end %>
+
+<hr class="my-4">
+
+<h2 class="mb-3">Add a review</h2>
+
+<%= simple_form_for [@restaurant, @review] do |f| %>
+  <%= f.input :rating, collection: 0..5, as: :radio_buttons %>
+  <%= f.input :content %>
+
+  <%= f.submit "Create review", class: "btn btn-primary" %>
+<% end %>
+
+<div class="mt-3">
+  <%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+</div>
+
+<div class="mt-3">
+  <%= link_to "Back to restaurants", restaurants_path, class: "btn btn-secondary" %>
+</div>
